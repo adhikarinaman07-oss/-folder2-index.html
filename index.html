@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<div class="login-box" id="loginBox">
+  <div class="login-content">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="closeLogin()">Close</button>
+  </div>
+</div>
+
+<section class="profile" id="profile" style="display:none;">
+  <h2>User Profile</h2>
+  <p id="showUser"></p>
+  <p id="showPass"></p>
+</section>
+
+<script>
+function openLogin(){
+  document.getElementById('loginBox').style.display='flex';
+}
+
+function closeLogin(){
+  document.getElementById('loginBox').style.display='none';
+}
+
+function login(){
+  let u=document.getElementById('username').value;
+  let p=document.getElementById('password').value;
+
+  if(!u || !p){
+    alert('Fill all fields');
+    return;
+  }
+
+  let data={username:u,password:p};
+
+  localStorage.setItem('userData',JSON.stringify(data));
+
+  document.getElementById('showUser').innerText="Username: "+u;
+  document.getElementById('showPass').innerText="Password: "+p;
+
+  document.getElementById('profile').style.display='block';
+
+  closeLogin();
+
+  alert('Login saved!');
+}
+
+window.onload=function(){
+  let saved=localStorage.getItem('userData');
+  if(saved){
+    let data=JSON.parse(saved);
+    document.getElementById('showUser').innerText="Username: "+data.username;
+    document.getElementById('showPass').innerText="Password: "+data.password;
+    document.getElementById('profile').style.display='block';
+  }
+}
+</script>
+
+</body>
+</html>
